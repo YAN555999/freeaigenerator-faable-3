@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Hands Break in Generated Images, and the Framings That Help</title>
+<meta name="description" content="Hands are the most reliable failure in generated images. The fix is rarely a longer prompt: it is framing, occlusion, and one object to hold.">
+<link rel="canonical" href="https://freeaigenerator-hands.faable.link/">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; font:17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#1c1c1e; background:#fdfdfc; }
+  main { max-width:44rem; margin:0 auto; padding:3rem 1.25rem 4rem; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 .6rem; letter-spacing:-.01em; }
+  .sub { color:#6b6b70; margin:0 0 2rem; }
+  h2 { font-size:1.15rem; margin:2rem 0 .5rem; }
+  p, li { margin:0 0 .9rem; }
+  ul { padding-left:1.1rem; }
+  code { font-size:.92em; background:#f1f1ee; padding:.1em .3em; border-radius:3px; }
+  a { color:#0b5cad; }
+  footer { margin-top:2.5rem; padding-top:1rem; border-top:1px solid #e3e3e0; color:#6b6b70; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Why Hands Break in Generated Images, and the Framings That Help</h1>
+<p class="sub">Fingers are the cheapest thing to fix and the most expensive thing to ignore.</p>
+
+<p>Ask a room of people who generate images what goes wrong most often and the answer is rarely the background. It is hands. Extra fingers, a thumb on the wrong side, a wrist that folds into itself, a ring floating half a centimetre above the skin. The same prompt that produces a convincing face produces a hand that looks like it was drawn from memory by someone who has never seen one.</p>
+
+<h2>Why this part of the picture fails first</h2>
+<p>A <a href="https://en.wikipedia.org/wiki/Hand">hand</a> is not one shape. It is 27 bones arranged in a chain of joints that occlude each other from almost every angle, and the number of visible fingertips changes with the pose. Training data is full of hands at rest, in pockets, wrapped around mugs, and comparatively thin on hands held open toward the camera at an odd tilt. When the model meets an angle it has rarely seen, it guesses, and guessing produces the sixth finger. Work on repairing malformed hands after generation, such as <a href="https://arxiv.org/abs/2311.17590">HandRefiner</a>, starts from the same observation: the failure is structural, not a matter of style.</p>
+
+<h2>Three framings that remove the problem</h2>
+<p>Before writing a longer prompt, change what the picture asks for.</p>
+<ul>
+  <li><strong>Crop at the wrist.</strong> A portrait framed from the chest up removes the hardest geometry entirely and costs nothing in composition. Most editorial portraits already do this.</li>
+  <li><strong>Give the hand a job.</strong> A hand holding a pen, a cup, a strap, or a folded newspaper hides the finger count behind an object and gives the model a shape it has seen thousands of times.</li>
+  <li><strong>Turn the palm away.</strong> Hands seen from the back, or in profile, hide the palm and the finger spread that the model most often gets wrong.</li>
+</ul>
+<p>What does not help: adding "five fingers" to the prompt. It names the defect, and naming a defect tends to summon it. "Perfect hands, five fingers, correct anatomy" is a sentence the model has seen attached to broken images far more often than to clean ones.</p>
+
+<h2>When the hand has to be visible</h2>
+<p>If the picture genuinely needs open hands, generate at a larger size and plan to crop tighter afterwards. A hand that occupies 200 pixels has room for detail; one that occupies 40 pixels will read as a smudge no matter what the prompt says. Then check the result at 100 percent before publishing: the defects that vanish in a thumbnail are exactly the ones a reader notices at full size.</p>
+
+<p>The free tier allows one image per browser every 30 days, so a failed hand costs a month. <a href="https://freeaigenerator.ai/ai-image-generator/">This free AI image generator with no signup</a> runs in the browser and exports at the size you choose; the 30-credit trial needs an email check, lasts 7 days, and does not renew on its own. Frame for the wrist, and the month is easier to spend.</p>
+
+<footer>A working note on framing choices for generated portraits. No affiliate links.</footer>
+</main>
+</body>
+</html>
